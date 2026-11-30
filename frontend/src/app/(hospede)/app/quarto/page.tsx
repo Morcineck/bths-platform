@@ -4,9 +4,11 @@ import Link from "next/link";
 
 import {
   BedDouble,
+  Bus,
   ChevronLeft,
-  ShieldCheck,
+  LifeBuoy,
   Users,
+  type LucideIcon,
 } from "lucide-react";
 
 import {
@@ -58,19 +60,52 @@ function formatarTipoCama(
   }
 }
 
-const REGRAS_ACOMODACAO = [
-  "Só hóspedes da Beat Trips podem entrar na chácara. Não é permitido trazer visitantes.",
-  "Respeite todos os hóspedes e a equipe. Desrespeito, assédio ou agressão podem levar à suspensão do contrato e, dependendo do caso, à responsabilização jurídica.",
-  "Lei do silêncio dentro dos quartos depois das 22h.",
-  "Fumar só nas áreas externas.",
-  "Substâncias ilícitas são proibidas.",
-  "Fique no quarto e na cama definidos para você. Para trocar, fale com a equipe.",
-  "Mantenha o quarto e as áreas comuns organizados e jogue o lixo nos lugares indicados.",
-  "Danos causados à chácara serão cobrados de quem os causou.",
-  "Na área da piscina, nada de copos ou garrafas de vidro.",
-  "O ônibus sai no horário da agenda e não espera quem atrasar.",
-  "O ingresso e a pulseira do festival são de responsabilidade de cada hóspede.",
-  "Em qualquer problema ou emergência, procure a equipe de staffs.",
+type GrupoRegras = {
+  titulo: string;
+  icone: LucideIcon;
+  destaque?: boolean;
+  regras: string[];
+};
+
+const GRUPOS_REGRAS: GrupoRegras[] = [
+  {
+    titulo: "Convivência",
+    icone: Users,
+    regras: [
+      "Só hóspedes da Beat Trips podem entrar na chácara. Não é permitido trazer visitantes.",
+      "Respeite todos os hóspedes e a equipe. Desrespeito, assédio ou agressão podem levar à suspensão do contrato e, dependendo do caso, à responsabilização jurídica.",
+      "Lei do silêncio dentro dos quartos depois das 22h.",
+      "Fumar só nas áreas externas.",
+      "Substâncias ilícitas são proibidas.",
+    ],
+  },
+  {
+    titulo: "Quarto e espaço",
+    icone: BedDouble,
+    regras: [
+      "Fique no quarto e na cama definidos para você. Para trocar, fale com a equipe.",
+      "Mantenha o quarto e as áreas comuns organizados e jogue o lixo nos lugares indicados.",
+      "Danos causados à chácara serão cobrados de quem os causou.",
+      "Na área da piscina, nada de copos ou garrafas de vidro.",
+    ],
+  },
+  {
+    titulo: "Transporte e festival",
+    icone: Bus,
+    regras: [
+      "O ônibus sai no horário da agenda e não espera quem atrasar.",
+      "O ônibus de volta para a chácara sai 50 minutos após o fim do evento.",
+      "O ingresso e a pulseira do festival são de responsabilidade de cada hóspede.",
+    ],
+  },
+  {
+    titulo: "Suporte",
+    icone: LifeBuoy,
+    destaque: true,
+    regras: [
+      "Em qualquer problema ou emergência, procure a equipe de staffs.",
+    ],
+  },
 ];
 
 export default function MeuQuartoPage() {
@@ -275,31 +310,48 @@ export default function MeuQuartoPage() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-sm font-semibold text-foreground">
-          Informações do quarto
+        <h2 className="text-sm font-semibold text-foreground">
+          Regras da acomodação
         </h2>
 
-        <div className="rounded-3xl border border-border bg-surface/60 p-5 shadow-soft">
-          <div className="flex items-start gap-3">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
-              <ShieldCheck
-                size={19}
-                strokeWidth={1.8}
-              />
-            </span>
+        <p className="mb-3 mt-1 text-sm text-muted">
+          Para todo mundo curtir a experiência com segurança.
+        </p>
 
-            <div className="min-w-0">
-              <p className="text-sm font-semibold text-foreground">
-                Regras da acomodação
-              </p>
+        <div className="space-y-4">
+          {GRUPOS_REGRAS.map((grupo) => {
+            const Icone = grupo.icone;
 
-              <ol className="mt-2 list-decimal space-y-2 pl-4 text-sm leading-6 text-muted">
-                {REGRAS_ACOMODACAO.map((regra) => (
-                  <li key={regra}>{regra}</li>
-                ))}
-              </ol>
-            </div>
-          </div>
+            return (
+              <div
+                key={grupo.titulo}
+                className={
+                  grupo.destaque
+                    ? "rounded-3xl border border-primary/35 bg-primary/[0.08] p-5 shadow-soft"
+                    : "rounded-3xl border border-border bg-surface/60 p-5 shadow-soft"
+                }
+              >
+                <div className="flex items-center gap-3">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary">
+                    <Icone
+                      size={18}
+                      strokeWidth={1.9}
+                    />
+                  </span>
+
+                  <p className="text-sm font-semibold text-foreground">
+                    {grupo.titulo}
+                  </p>
+                </div>
+
+                <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-muted marker:text-primary">
+                  {grupo.regras.map((regra) => (
+                    <li key={regra}>{regra}</li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
         </div>
       </section>
     </div>
