@@ -58,6 +58,21 @@ function formatarTipoCama(
   }
 }
 
+const REGRAS_ACOMODACAO = [
+  "Só hóspedes da Beat Trips podem entrar na chácara. Não é permitido trazer visitantes.",
+  "Respeite todos os hóspedes e a equipe. Desrespeito, assédio ou agressão podem levar à suspensão do contrato e, dependendo do caso, à responsabilização jurídica.",
+  "Lei do silêncio dentro dos quartos depois das 22h.",
+  "Fumar só nas áreas externas.",
+  "Substâncias ilícitas são proibidas.",
+  "Fique no quarto e na cama definidos para você. Para trocar, fale com a equipe.",
+  "Mantenha o quarto e as áreas comuns organizados e jogue o lixo nos lugares indicados.",
+  "Danos causados à chácara serão cobrados de quem os causou.",
+  "Na área da piscina, nada de copos ou garrafas de vidro.",
+  "O ônibus sai no horário da agenda e não espera quem atrasar.",
+  "O ingresso e a pulseira do festival são de responsabilidade de cada hóspede.",
+  "Em qualquer problema ou emergência, procure a equipe de staffs.",
+];
+
 export default function MeuQuartoPage() {
   const [
     quarto,
@@ -273,16 +288,16 @@ export default function MeuQuartoPage() {
               />
             </span>
 
-            <div>
+            <div className="min-w-0">
               <p className="text-sm font-semibold text-foreground">
                 Regras da acomodação
               </p>
 
-              <p className="mt-1 text-sm leading-6 text-muted">
-                As regras específicas do seu quarto serão
-                exibidas aqui quando estiverem cadastradas
-                pela equipe Beat Trips.
-              </p>
+              <ol className="mt-2 list-decimal space-y-2 pl-4 text-sm leading-6 text-muted">
+                {REGRAS_ACOMODACAO.map((regra) => (
+                  <li key={regra}>{regra}</li>
+                ))}
+              </ol>
             </div>
           </div>
         </div>
