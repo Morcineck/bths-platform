@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -147,24 +148,6 @@ function classeStatus(
     default:
       return "border-border bg-surface-secondary text-muted";
   }
-}
-
-function mostrarEvento(
-  viagemNome: string,
-  evento: string,
-) {
-  if (!evento.trim()) {
-    return false;
-  }
-
-  return (
-    viagemNome
-      .trim()
-      .toLowerCase() !==
-    evento
-      .trim()
-      .toLowerCase()
-  );
 }
 
 function formatarDataHoraTimeline(
@@ -399,12 +382,6 @@ export default function AppViagemPage() {
     );
   }
 
-  const exibirEvento =
-    mostrarEvento(
-      minhaViagem.viagemNome,
-      minhaViagem.evento,
-    );
-
   const badgeTimeline =
     obterBadgeTimeline();
 
@@ -435,7 +412,20 @@ export default function AppViagemPage() {
         </div>
       </header>
 
-      <section className="rounded-3xl border border-border bg-surface/60 p-3 shadow-soft">
+      <section className="relative isolate overflow-hidden rounded-3xl border border-border bg-surface/60 p-3 shadow-soft">
+        <div className="absolute inset-0 -z-10">
+          <Image
+            src="/viagem/hero-viagem.webp"
+            alt=""
+            fill
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="object-cover opacity-60"
+          />
+
+          <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,oklch(0.66_0.26_340_/_35%),transparent_42%),radial-gradient(circle_at_bottom_left,oklch(0.7_0.19_245_/_24%),transparent_40%)]" />
+
+          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/70 to-background/30" />
+        </div>
         <span
           className={`inline-flex rounded-full border px-3 py-1 text-xs font-medium ${classeStatus(
             minhaViagem.status,
@@ -449,12 +439,6 @@ export default function AppViagemPage() {
         <h2 className="mt-4 text-xl font-semibold tracking-tight text-foreground">
           {minhaViagem.viagemNome}
         </h2>
-
-        {exibirEvento && (
-          <p className="mt-1 text-sm text-muted">
-            {minhaViagem.evento}
-          </p>
-        )}
 
         <div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-5">
           <div>
@@ -566,9 +550,9 @@ export default function AppViagemPage() {
                 (item) => (
                   <div
                     key={item.id}
-                    className="relative flex items-center gap-3"
+                    className="relative flex items-start gap-3"
                   >
-                    <div className="relative z-10 flex w-7 shrink-0 items-center justify-center">
+                    <div className="relative z-10 flex w-7 shrink-0 items-center justify-center pt-4">
                       <span className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/30 bg-background text-primary">
                         <TimelineIconComponent
                           tipo={
@@ -580,23 +564,9 @@ export default function AppViagemPage() {
 
                     <div className="min-w-0 flex-1 rounded-3xl border border-border bg-surface/60 px-4 py-4 shadow-soft">
                       <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="text-sm font-semibold text-foreground">
-                            {item.titulo}
-                          </p>
-
-                          <p className="mt-1 text-xs text-muted">
-                            {formatarDataHoraTimeline(
-                              item.dataHoraInicio,
-                            )}
-                          </p>
-
-                          {item.descricao && (
-                            <p className="mt-2 text-xs leading-5 text-muted">
-                              {item.descricao}
-                            </p>
-                          )}
-                        </div>
+                        <p className="min-w-0 text-sm font-semibold text-foreground">
+                          {item.titulo}
+                        </p>
 
                         <span
                           className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium ${badgeTimeline.classe}`}
@@ -611,6 +581,20 @@ export default function AppViagemPage() {
                           }
                         </span>
                       </div>
+
+                      <p className="mt-1 text-xs text-muted">
+                        {formatarDataHoraTimeline(
+                          item.dataHoraInicio,
+                        )}
+                        {item.dataHoraFim &&
+                          ` → ${item.dataHoraFim.split("T")[1]?.slice(0, 5)}`}
+                      </p>
+
+                      {item.descricao && (
+                        <p className="mt-2 text-xs leading-5 text-muted">
+                          {item.descricao}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ),
