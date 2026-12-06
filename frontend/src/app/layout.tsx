@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -15,6 +15,16 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "BTHS Platform",
   description: "Plataforma de operação e experiência do hóspede da Beat Trips.",
+  applicationName: "Beat Trips",
+  appleWebApp: {
+    capable: true,
+    title: "Beat Trips",
+    statusBarStyle: "black",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#07060e",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
