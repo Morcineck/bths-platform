@@ -28,6 +28,10 @@ import type {
   UsuarioAutenticado,
 } from "@/features/auth/types/auth";
 
+import {
+  CardInstalarApp,
+} from "@/features/hospede/components/CardInstalarApp";
+
 function obterIniciais(
   nome: string,
 ) {
@@ -259,6 +263,8 @@ export default function PerfilPage() {
           </div>
         </div>
       </section>
+
+      <CardInstalarApp />
 
       <section className="rounded-2xl border border-border bg-surface/50 p-4">
         <div className="flex items-start gap-3">
