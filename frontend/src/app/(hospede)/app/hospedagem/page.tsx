@@ -249,18 +249,20 @@ export default function MinhaHospedagemPage() {
               {hospedagem.nome}
             </h2>
 
-            <div className="mt-4 flex max-w-[290px] items-center justify-center gap-2">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary">
-                <MapPin
-                  size={12}
-                  strokeWidth={1.9}
-                />
-              </span>
+            {!hospedagem.localizacaoUrl && (
+              <div className="mt-4 flex max-w-[290px] items-center justify-center gap-2">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-primary/15 text-primary">
+                  <MapPin
+                    size={12}
+                    strokeWidth={1.9}
+                  />
+                </span>
 
-              <p className="text-xs font-medium leading-5 text-muted">
-                {localizacao}
-              </p>
-            </div>
+                <p className="text-xs font-medium leading-5 text-muted">
+                  {localizacao}
+                </p>
+              </div>
+            )}
 
             {hospedagem.localizacaoUrl && (
               <div className="mt-5 flex w-full justify-center">
