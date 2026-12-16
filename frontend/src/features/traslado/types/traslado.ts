@@ -46,6 +46,7 @@ export type Traslado = {
   localDestino: string;
 
   observacoes: string | null;
+  orientacaoHospede: string | null;
 };
 
 export type TrasladoOperacaoRequest = {
@@ -66,6 +67,7 @@ export type TrasladoUpdateRequest = {
   localDestino: string;
 
   observacoes: string | null;
+  orientacaoHospede: string | null;
 };
 
 export type TrasladoRequest = {

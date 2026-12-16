@@ -83,6 +83,10 @@ import type {
 } from "@/features/traslado/types/traslado";
 
 import {
+  EditarTrasladoIndividual,
+} from "@/features/traslado/components/EditarTrasladoIndividual";
+
+import {
   ArrowLeft,
   Pencil,
 } from "lucide-react";
@@ -2320,6 +2324,21 @@ export default function HospedeDetalhePage({
                           </p>
                         </div>
                       </div>
+
+                      {isAdmin && (
+                        <EditarTrasladoIndividual
+                          traslado={traslado}
+                          onAtualizado={(trasladoAtualizado) =>
+                            setTraslados((trasladosAtuais) =>
+                              trasladosAtuais.map((item) =>
+                                item.id === trasladoAtualizado.id
+                                  ? trasladoAtualizado
+                                  : item,
+                              ),
+                            )
+                          }
+                        />
+                      )}
 
                       {!possuiOperacaoCompartilhada && (
                         <div className="rounded-2xl border border-border bg-background/20 p-4">
