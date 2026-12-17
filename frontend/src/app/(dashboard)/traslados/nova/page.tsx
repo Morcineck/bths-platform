@@ -49,14 +49,9 @@ import type {
   Viagem,
 } from "@/features/viagem/types/viagem";
 
-const LOCAL_AEROPORTO: Record<
-  Aeroporto,
-  string
-> = {
-  GRU: "Aeroporto de Guarulhos",
-  CGH: "Aeroporto de Congonhas",
-  VCP: "Aeroporto de Viracopos",
-};
+import {
+  LOCAL_AEROPORTO,
+} from "@/features/traslado/constants/localAeroporto";
 
 export default function NovaOperacaoTrasladoPage() {
   const router = useRouter();
@@ -525,15 +520,15 @@ export default function NovaOperacaoTrasladoPage() {
                 </option>
 
                 <option value="GRU">
-                  GRU — Guarulhos
+                  GRU - Guarulhos
                 </option>
 
                 <option value="CGH">
-                  CGH — Congonhas
+                  CGH - Congonhas
                 </option>
 
                 <option value="VCP">
-                  VCP — Viracopos
+                  VCP - Viracopos
                 </option>
               </select>
             </div>
@@ -695,7 +690,7 @@ export default function NovaOperacaoTrasladoPage() {
                       key={veiculo.id}
                       value={veiculo.id}
                     >
-                      {veiculo.modelo} — {veiculo.placa} —{" "}
+                      {veiculo.modelo} | {veiculo.placa} |{" "}
                       {veiculo.capacidadePassageiros} passageiros
                     </option>
                   ),
