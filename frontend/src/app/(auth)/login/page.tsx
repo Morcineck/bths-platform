@@ -140,6 +140,9 @@ function LoginContent() {
             type="email"
             placeholder="seu@email.com"
             autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
             required
             value={email}
             onChange={(event) =>

@@ -21,6 +21,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.InternalAuthenticationServiceException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.bths.platform.usuario.NormalizadorEmail;
 
 @Service
 public class AuthService {
@@ -51,7 +52,8 @@ public class AuthService {
 
     public LoginResponse login(LoginRequest request) {
 
-        String chave = LimiteTentativasLogin.normalizarChave(request.getEmail());
+        String email = NormalizadorEmail.normalizar(request.getEmail());
+        String chave = LimiteTentativasLogin.normalizarChave(email);
 
         limiteTentativasLogin.tempoRestanteDeBloqueio(chave)
                 .ifPresent(tempoRestante -> {
@@ -62,7 +64,7 @@ public class AuthService {
 
             Authentication authentication = authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
-                            request.getEmail(),
+                            email,
                             request.getSenha()
                     )
             );

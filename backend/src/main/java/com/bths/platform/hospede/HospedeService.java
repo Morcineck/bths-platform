@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 import com.bths.platform.viagem.exception.ViagemNaoEncontradaException;
 import com.bths.platform.hospede.exception.HospedeJaCadastradoException;
 import com.bths.platform.hospede.exception.HospedeNaoEncontradoException;
+import com.bths.platform.usuario.NormalizadorEmail;
 
 import java.util.List;
 import java.util.UUID;
@@ -306,11 +307,12 @@ public class HospedeService {
             );
         }
 
+        String email = NormalizadorEmail.normalizar(request.getEmail());
+
         Usuario usuario =
                 usuarioRepository
                         .findByEmail(
-                                request.getEmail()
-                        )
+                                email)
                         .orElse(null);
 
         if (usuario == null) {
@@ -323,7 +325,7 @@ public class HospedeService {
             );
 
             usuario.setEmail(
-                    request.getEmail()
+                    email
             );
 
             usuario.setSenha(
