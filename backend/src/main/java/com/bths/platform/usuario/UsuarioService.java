@@ -38,7 +38,10 @@ public class UsuarioService {
 
     public UsuarioResponse cadastrarUsuario(UsuarioRequest request) {
         validarPerfilDaEquipe(request.getPerfil());
-        if (usuarioRepository.existsByEmail(request.getEmail())) {
+
+        String email = NormalizadorEmail.normalizar(request.getEmail());
+
+        if (usuarioRepository.existsByEmail(email)) {
             throw new EmailUsuarioJaCadastradoException(
                     "Já existe um usuário cadastrado com esse e-mail!"
             );
@@ -47,7 +50,7 @@ public class UsuarioService {
         Usuario usuario = new Usuario();
 
         usuario.setNome(request.getNome());
-        usuario.setEmail(request.getEmail());
+        usuario.setEmail(email);
         usuario.setSenha(passwordEncoder.encode(request.getSenha()));
         usuario.setPerfil(request.getPerfil());
         usuario.setAtivo(true);
@@ -78,8 +81,9 @@ public class UsuarioService {
         Usuario usuario = buscarUsuarioDaEquipe(id);
 
         validarPerfilDaEquipe(request.perfil());
+        String email = NormalizadorEmail.normalizar(request.email());
 
-        if (usuarioRepository.existsByEmailAndIdNot(request.email(), id)) {
+        if (usuarioRepository.existsByEmailAndIdNot(email, id)) {
             throw new EmailUsuarioJaCadastradoException(
                     "Já existe um usuário cadastrado com esse e-mail!"
             );
@@ -94,7 +98,7 @@ public class UsuarioService {
         }
 
         usuario.setNome(request.nome());
-        usuario.setEmail(request.email());
+        usuario.setEmail(email);
         usuario.setPerfil(request.perfil());
 
         return usuarioMapper.paraResponse(usuarioRepository.save(usuario));

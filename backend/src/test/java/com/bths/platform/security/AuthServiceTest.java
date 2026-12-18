@@ -371,4 +371,56 @@ class AuthServiceTest {
 
         assertTrue(appender.list.isEmpty());
     }
+
+    @Test
+    void deveRealizarLoginQuandoEmailVierComMaiusculasEEspacos() {
+
+        LoginRequest request = new LoginRequest();
+        request.setEmail("  Admin@BeatTrips.com ");
+        request.setSenha("senha123");
+
+        when(authenticationManager.authenticate(
+                any(UsernamePasswordAuthenticationToken.class)
+        )).thenReturn(authentication);
+
+        when(authentication.getPrincipal())
+                .thenReturn(userDetails);
+
+        when(jwtService.gerarToken(userDetails))
+                .thenReturn("jwt-token-gerado");
+
+        LoginResponse response =
+                authService.login(request);
+
+        assertEquals("jwt-token-gerado", response.getToken());
+
+        verify(authenticationManager).authenticate(
+                argThat(auth ->
+                        auth.getPrincipal().equals("admin@beattrips.com")
+                )
+        );
+
+        verify(limiteTentativasLogin)
+                .registrarSucesso("admin@beattrips.com");
+    }
+
+    @Test
+    void deveContarFalhaNaChaveNormalizadaQuandoEmailVierComMaiusculas() {
+
+        LoginRequest request = new LoginRequest();
+        request.setEmail("Admin@BeatTrips.com");
+        request.setSenha("senha-incorreta");
+
+        when(authenticationManager.authenticate(
+                any(UsernamePasswordAuthenticationToken.class)
+        )).thenThrow(new BadCredentialsException("Credenciais inválidas"));
+
+        assertThrows(
+                CredenciaisInvalidasException.class,
+                () -> authService.login(request)
+        );
+
+        verify(limiteTentativasLogin)
+                .registrarFalha("admin@beattrips.com");
+    }
 }
